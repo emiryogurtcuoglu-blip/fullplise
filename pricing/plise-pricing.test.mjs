@@ -53,9 +53,9 @@ test('ölçü sınırları seriye göre doğrulanır', () => {
 // ---------- fiyat formülü ----------
 
 test('fiyat formülü: taban + en×boy×m² + montaj farkı', () => {
-  // Day & Night, GBP (TEST): 45 + 1.0 × 1.0 × 70 + 0 = 115
+  // Day & Night, GBP: 39 + 1.0 × 1.0 × 65 + 0 = 104
   const u = unitPrice({ series: 'day-night-pleated-blind', currency: 'GBP', wMm: 1000, hMm: 1000 });
-  assert.equal(u.unit, 115);
+  assert.equal(u.unit, 104);
   assert.equal(u.areaM2, 1);
 });
 
@@ -114,8 +114,8 @@ test('24⅛″ × 48″ US örneği', () => {
   assert.equal(line.production.widthMm, 613);
   assert.equal(line.production.heightMm, 1219);
   assert.deepEqual(line.original, { width: '24⅛', height: '48', unit: 'inch' });
-  // Honeycomb Blackout Shade USD (TEST): 60 + (0.613 × 1.219) m² × 90 + 0 (yapıştırmalı)
-  const expected = 60 + (0.613 * 1.219) * 90;
+  // Honeycomb Blackout Shade USD: 59 + (0.613 × 1.219) m² × 109 = 140.45
+  const expected = 59 + (0.613 * 1.219) * 109;
   assert.equal(line.unit, Math.round(expected * 100) / 100);
 });
 
@@ -169,8 +169,8 @@ test('DE pazarı: Breite × Höhe, cm, EUR', () => {
 test('kapı ürünleri pencere ölçülerini reddeder, kapı ölçüsünü kabul eder', () => {
   assert.throws(() => cartLine({ market: 'UK', series: 'pleated-fly-screen-door', width: '45', height: '100', qty: 1 }), /width_range/);
   const ok = cartLine({ market: 'UK', series: 'honeycomb-accordion-door', width: '90', height: '210', qty: 1 });
-  // 90 + 0.9 × 2.1 × 60 + 0 = 203.40 (vidalı, fark yok)
-  assert.equal(ok.unit, 203.4);
+  // 99 + 0.9 × 2.1 × 95 + 0 = 278.55 (vidalı, fark yok)
+  assert.equal(ok.unit, 278.55);
   assert.equal(ok.mount, 'vidali');
 });
 
@@ -181,7 +181,25 @@ test('ürünün desteklemediği montaj tipi reddedilir', () => {
 });
 
 test('sineklik fiyatı: montaj farkı yok', () => {
-  // Fly screen door, EUR (TEST): 70 + 0.9 × 2.0 × 45 + 0 = 151
+  // Fly screen door, EUR: 79 + 0.9 × 2.0 × 75 + 0 = 214
   const u = unitPrice({ series: 'pleated-fly-screen-door', currency: 'EUR', wMm: 900, hMm: 2000 });
-  assert.equal(u.unit, 151);
+  assert.equal(u.unit, 214);
+});
+
+// ---------- onaylı fiyat listesi: kabul örnekleri ----------
+
+test('onaylı liste: Day & Night 4 örnek ölçü, üç para birimi', () => {
+  // taban + en × boy × m²   (GBP 39/65, EUR 45/75, USD 49/85)
+  const expected = {
+    GBP: { '45x100': 68.25, '60x120': 85.80, '90x150': 126.75, '120x120': 132.60 },
+    EUR: { '45x100': 78.75, '60x120': 99.00, '90x150': 146.25, '120x120': 153.00 },
+    USD: { '45x100': 87.25, '60x120': 110.20, '90x150': 163.75, '120x120': 171.40 },
+  };
+  for (const [cur, rows] of Object.entries(expected)) {
+    for (const [size, price] of Object.entries(rows)) {
+      const [w, h] = size.split('x').map(Number);
+      const u = unitPrice({ series: 'day-night-pleated-blind', currency: cur, wMm: w * 10, hMm: h * 10 });
+      assert.equal(u.unit, price, `${cur} ${size}`);
+    }
+  }
 });

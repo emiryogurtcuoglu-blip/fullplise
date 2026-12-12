@@ -5,8 +5,7 @@
 //
 // Üretim ölçüleri mm olarak saklanır; müşterinin girdiği orijinal ölçü ayrıca döner.
 //
-// ⚠ Tüm fiyat ve ölçü sınırı değerleri TEST ÖRNEĞİDİR. Onaylı satış fiyatı gelene
-//   kadar canlı mağazada kullanılmamalıdır.
+// Fiyatlar onaylı listeden gelir. ⚠ Ölçü sınırları henüz onaylanmadı.
 
 export const CURRENCIES = ['GBP', 'EUR', 'USD'];
 
@@ -18,7 +17,8 @@ export const MARKETS = {
   US: { currency: 'USD', unit: 'inch', labels: ['Width', 'Height'] },
 };
 
-// Mağazadaki 4 ana ürün: fiyat ve ölçü sınırları (mm). TEST değerleri.
+// Mağazadaki 4 ana ürün. Fiyatlar: onaylı fiyat listesi (fiyat-listesi-sablonu23.xlsx,
+// 12.12.2026). Ölçü sınırları (mm): henüz onaylanmadı, şablondaki varsayılanlar.
 // base / m2: { GBP, EUR, USD } — birim: para birimi.
 // mounts: ürünün montaj tipi ve montaj farkı { GBP, EUR, USD }. Şu an her ürünün
 //         tek, sabit bir montajı var ve müşteri seçim yapmaz; fark 0.
@@ -29,32 +29,32 @@ export const SERIES = {
     name: 'Day & Night Pleated Blind',
     title: 'Day & Night Pleated Blind - Blackout + Sheer',
     minW: 300, maxW: 2000, minH: 300, maxH: 2800,
-    base:  { GBP: 45, EUR: 50, USD: 55 },
-    m2:    { GBP: 70, EUR: 75, USD: 80 },
+    base:  { GBP: 39, EUR: 45, USD: 49 },
+    m2:    { GBP: 65, EUR: 75, USD: 85 },
     mounts: { yapis: Z },  // çiftli perde: yapıştırmalı
   },
   'honeycomb-blackout-shade': {
     name: 'No-Drill Honeycomb Blackout Shade',
     title: 'Custom No-Drill Honeycomb Blackout Shade',
     minW: 300, maxW: 1800, minH: 300, maxH: 2600,
-    base:  { GBP: 50, EUR: 55, USD: 60 },
-    m2:    { GBP: 80, EUR: 85, USD: 90 },
+    base:  { GBP: 49, EUR: 55, USD: 59 },
+    m2:    { GBP: 85, EUR: 99, USD: 109 },
     mounts: { yapis: Z },  // delmesiz: yapıştırmalı
   },
   'pleated-fly-screen-door': {
     name: 'Pleated Fly Screen Door',
     title: 'Pleated Fly Screen Door - Made to Measure',
     minW: 500, maxW: 1600, minH: 1800, maxH: 2600,
-    base:  { GBP: 60, EUR: 70, USD: 75 },
-    m2:    { GBP: 40, EUR: 45, USD: 50 },
+    base:  { GBP: 69, EUR: 79, USD: 89 },
+    m2:    { GBP: 65, EUR: 75, USD: 85 },
     mounts: { vidali: Z },  // plise sineklik: 4 köşeden vidalı
   },
   'honeycomb-accordion-door': {
     name: 'Honeycomb Accordion Door',
     title: 'Honeycomb Accordion Door - Thermal Insulation',
     minW: 600, maxW: 2400, minH: 1800, maxH: 2800,
-    base:  { GBP: 90, EUR: 100, USD: 110 },
-    m2:    { GBP: 60, EUR: 65, USD: 70 },
+    base:  { GBP: 99, EUR: 115, USD: 129 },
+    m2:    { GBP: 95, EUR: 109, USD: 119 },
     mounts: { vidali: Z },  // plise kapı: 4 köşeden vidalı
   },
 };
