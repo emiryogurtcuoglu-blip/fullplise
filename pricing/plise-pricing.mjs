@@ -20,8 +20,8 @@ export const MARKETS = {
 
 // Mağazadaki 4 ana ürün: fiyat ve ölçü sınırları (mm). TEST değerleri.
 // base / m2: { GBP, EUR, USD } — birim: para birimi.
-// mounts: ürünün desteklediği montaj tipleri ve her biri için montaj farkı
-//         { GBP, EUR, USD }. Listede olmayan montaj tipi bu ürün için seçilemez.
+// mounts: ürünün montaj tipi ve montaj farkı { GBP, EUR, USD }. Şu an her ürünün
+//         tek, sabit bir montajı var ve müşteri seçim yapmaz; fark 0.
 // title: Shopify'daki ürün başlığı (eşleştirme için).
 const Z = { GBP: 0, EUR: 0, USD: 0 };
 export const SERIES = {
@@ -31,7 +31,7 @@ export const SERIES = {
     minW: 300, maxW: 2000, minH: 300, maxH: 2800,
     base:  { GBP: 45, EUR: 50, USD: 55 },
     m2:    { GBP: 70, EUR: 75, USD: 80 },
-    mounts: { tavan: Z, duvar: Z, yapis: { GBP: -5, EUR: -6, USD: -6 } },
+    mounts: { yapis: Z },  // çiftli perde: yapıştırmalı
   },
   'honeycomb-blackout-shade': {
     name: 'No-Drill Honeycomb Blackout Shade',
@@ -39,7 +39,7 @@ export const SERIES = {
     minW: 300, maxW: 1800, minH: 300, maxH: 2600,
     base:  { GBP: 50, EUR: 55, USD: 60 },
     m2:    { GBP: 80, EUR: 85, USD: 90 },
-    mounts: { yapis: Z },  // delmesiz ürün
+    mounts: { yapis: Z },  // delmesiz: yapıştırmalı
   },
   'pleated-fly-screen-door': {
     name: 'Pleated Fly Screen Door',
@@ -47,7 +47,7 @@ export const SERIES = {
     minW: 500, maxW: 1600, minH: 1800, maxH: 2600,
     base:  { GBP: 60, EUR: 70, USD: 75 },
     m2:    { GBP: 40, EUR: 45, USD: 50 },
-    mounts: { duvar: { GBP: 10, EUR: 12, USD: 12 } },
+    mounts: { vidali: Z },  // plise sineklik: 4 köşeden vidalı
   },
   'honeycomb-accordion-door': {
     name: 'Honeycomb Accordion Door',
@@ -55,16 +55,29 @@ export const SERIES = {
     minW: 600, maxW: 2400, minH: 1800, maxH: 2800,
     base:  { GBP: 90, EUR: 100, USD: 110 },
     m2:    { GBP: 60, EUR: 65, USD: 70 },
-    mounts: { duvar: { GBP: 15, EUR: 18, USD: 18 } },
+    mounts: { vidali: Z },  // plise kapı: 4 köşeden vidalı
   },
 };
 
 // Montaj tiplerinin görünen adları. Fiyat farkı ürün bazında (SERIES[*].mounts).
 export const MOUNTS = {
-  tavan: { name: 'Tavan montajı' },
-  duvar: { name: 'Duvar montajı' },
-  yapis: { name: 'Yapıştırmalı' },
+  yapis:  { name: 'Yapıştırmalı' },
+  vidali: { name: 'Vidalı (4 köşeden)' },
 };
+
+// Montaj verilmezse ürünün tek montajı kullanılır; birden fazla varsa seçim zorunlu.
+export function resolveMount(seriesKey, mount) {
+  const s = SERIES[seriesKey];
+  if (!s) throw new Error('unknown_series');
+  if (mount === undefined || mount === null || mount === '') {
+    const keys = Object.keys(s.mounts);
+    if (keys.length !== 1) throw new Error('mount_required');
+    return keys[0];
+  }
+  if (!MOUNTS[mount]) throw new Error('unknown_mount');
+  if (!s.mounts[mount]) throw new Error('unsupported_mount');
+  return mount;
+}
 
 const FRACTION_EIGHTHS = {
   '⅛': 1, '¼': 2, '⅜': 3, '½': 4, '⅝': 5, '¾': 6, '⅞': 7,
@@ -166,8 +179,7 @@ export function unitPrice({ series, currency, mount, wMm, hMm }) {
   const s = SERIES[series];
   if (!s) throw new Error('unknown_series');
   if (!CURRENCIES.includes(currency)) throw new Error('unknown_currency');
-  if (!MOUNTS[mount]) throw new Error('unknown_mount');
-  if (!s.mounts[mount]) throw new Error('unsupported_mount');
+  const m = resolveMount(series, mount);
 
   const v = validateDimensions(series, wMm, hMm);
   if (!v.ok) throw new Error(v.errors.join(','));
@@ -176,12 +188,13 @@ export function unitPrice({ series, currency, mount, wMm, hMm }) {
   const price =
     s.base[currency] +
     areaM2 * s.m2[currency] +
-    s.mounts[mount][currency];
+    s.mounts[m][currency];
 
   return {
     unit: round2(price),
     areaM2: round2(areaM2),
     currency,
+    mount: m,
   };
 }
 
