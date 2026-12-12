@@ -18,16 +18,16 @@ test('mm girdisi tam sayı olmalı', () => {
   assert.equal(parseDimension('1200.5', 'mm').ok, false);
 });
 
-test('inç: 24⅛ → 612.8 → 613 mm', () => {
+test('inç: 24⅛ → 612,775 mm (yuvarlama yok)', () => {
   const r = parseDimension('24⅛', 'inch');
   assert.equal(r.ok, true);
-  assert.equal(r.mm, 613);
+  assert.equal(r.mm, 612.775);
   assert.equal(r.original, '24⅛');
 });
 
 test('inç: 24 1/8 ve 48 aynı sonucu verir', () => {
-  assert.equal(parseDimension('24 1/8', 'inch').mm, 613);
-  assert.equal(parseDimension('48', 'inch').mm, 1219);
+  assert.equal(parseDimension('24 1/8', 'inch').mm, 612.775);
+  assert.equal(parseDimension('48', 'inch').mm, 1219.2);
 });
 
 test('inç: 1/16 ve diğer adım dışı değerler reddedilir', () => {
@@ -111,11 +111,11 @@ test('24⅛″ × 48″ US örneği', () => {
     width: '24⅛', height: '48', qty: 1,
   });
   assert.equal(line.currency, 'USD');
-  assert.equal(line.production.widthMm, 613);
-  assert.equal(line.production.heightMm, 1219);
+  assert.equal(line.production.widthMm, 612.775);
+  assert.equal(line.production.heightMm, 1219.2);
   assert.deepEqual(line.original, { width: '24⅛', height: '48', unit: 'inch' });
-  // Honeycomb Blackout Shade USD: 59 + (0.613 × 1.219) m² × 109 = 140.45
-  const expected = 59 + (0.613 * 1.219) * 109;
+  // Honeycomb Blackout Shade USD: 59 + (0.612775 × 1.2192) m² × 109 = 140.43
+  const expected = 59 + (0.612775 * 1.2192) * 109;
   assert.equal(line.unit, Math.round(expected * 100) / 100);
 });
 
@@ -202,4 +202,15 @@ test('onaylı liste: Day & Night 4 örnek ölçü, üç para birimi', () => {
       assert.equal(u.unit, price, `${cur} ${size}`);
     }
   }
+});
+
+test('üretim payı yok: müşterinin ölçüsü üretime ve fiyata aynen gider', () => {
+  const uk = cartLine({ market: 'UK', series: 'day-night-pleated-blind', width: '45,5', height: '100,3', qty: 1 });
+  assert.deepEqual(uk.production, { widthMm: 455, heightMm: 1003 });
+  const nl = cartLine({ market: 'NL', series: 'day-night-pleated-blind', width: '455', height: '1003', qty: 1 });
+  assert.deepEqual(nl.production, uk.production);
+  // Aynı ölçü → aynı fiyat hesabı (para birimi farklı, alan aynı)
+  assert.equal(uk.areaM2, nl.areaM2);
+  // 39 + 0.455 × 1.003 × 65 = 68.66
+  assert.equal(uk.unit, 68.66);
 });

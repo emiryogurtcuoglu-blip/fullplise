@@ -79,6 +79,10 @@ export function resolveMount(seriesKey, mount) {
   return mount;
 }
 
+// Üretim payı yok: ölçü kesilmez, eklenmez, tam mm'ye yuvarlanmaz. Yalnızca
+// kayan nokta gürültüsü temizlenir (1/8″ = 3,175 mm; en fazla 3 ondalık).
+const exactMm = (n) => Math.round(n * 1000) / 1000;
+
 const FRACTION_EIGHTHS = {
   '⅛': 1, '¼': 2, '⅜': 3, '½': 4, '⅝': 5, '¾': 6, '⅞': 7,
 };
@@ -102,14 +106,14 @@ export function parseDimension(raw, unit) {
   if (unit === 'cm') {
     const norm = input.replace(',', '.');
     if (!/^\d+(\.\d+)?$/.test(norm)) return { ok: false, error: 'format' };
-    return { ok: true, mm: Math.round(Number(norm) * 10), original: input, unit };
+    return { ok: true, mm: exactMm(Number(norm) * 10), original: input, unit };
   }
 
   if (unit === 'inch') {
     const eighths = parseInchToEighths(input);
     if (eighths === null) return { ok: false, error: 'format' };
     if (eighths === 'step') return { ok: false, error: 'step' };
-    const mm = Math.round((eighths / 8) * 25.4);
+    const mm = exactMm((eighths / 8) * 25.4);
     return { ok: true, mm, original: input, unit };
   }
 
