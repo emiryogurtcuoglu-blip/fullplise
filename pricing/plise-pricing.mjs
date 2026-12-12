@@ -5,7 +5,7 @@
 //
 // Üretim ölçüleri mm olarak saklanır; müşterinin girdiği orijinal ölçü ayrıca döner.
 //
-// Fiyatlar onaylı listeden gelir. ⚠ Ölçü sınırları henüz onaylanmadı.
+// Fiyatlar ve ölçü sınırları onaylı listeden gelir (fiyat-listesi-sablonu23.xlsx).
 
 export const CURRENCIES = ['GBP', 'EUR', 'USD'];
 
@@ -18,7 +18,7 @@ export const MARKETS = {
 };
 
 // Mağazadaki 4 ana ürün. Fiyatlar: onaylı fiyat listesi (fiyat-listesi-sablonu23.xlsx,
-// 12.12.2026). Ölçü sınırları (mm): henüz onaylanmadı, şablondaki varsayılanlar.
+// 12.12.2026). Ölçü sınırları (mm): aynı dosyanın Olculer sayfasından, onaylı.
 // base / m2: { GBP, EUR, USD } — birim: para birimi.
 // mounts: ürünün montaj tipi ve montaj farkı { GBP, EUR, USD }. Şu an her ürünün
 //         tek, sabit bir montajı var ve müşteri seçim yapmaz; fark 0.
