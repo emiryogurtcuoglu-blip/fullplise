@@ -105,7 +105,11 @@ def graphql(token_manager, query, variables=None, transport=http_post, now=None)
 
 READ_QUERY = """
 query Overview {
-  shop { name myshopifyDomain currencyCode plan { displayName } }
+  shop {
+    name myshopifyDomain currencyCode plan { displayName }
+    enabledPresentmentCurrencies
+    billingAddress { countryCodeV2 }
+  }
   productsCount { count }
   products(first: 10) {
     nodes {
@@ -128,6 +132,8 @@ def format_report(data):
         f"Mağaza: {shop['name']} ({shop['myshopifyDomain']})",
         f"Para birimi: {shop['currencyCode']}",
         f"Plan: {(shop.get('plan') or {}).get('displayName', '?')}",
+        f"Fatura ülkesi: {(shop.get('billingAddress') or {}).get('countryCodeV2', '?')}",
+        f"Satışa açık para birimleri: {', '.join(shop.get('enabledPresentmentCurrencies') or []) or '?'}",
         f"Ürün sayısı: {data['productsCount']['count']}",
         "",
         "İlk ürünler ve varyantlar:",

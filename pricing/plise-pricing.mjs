@@ -14,40 +14,56 @@ export const CURRENCIES = ['GBP', 'EUR', 'USD'];
 export const MARKETS = {
   UK: { currency: 'GBP', unit: 'cm',   labels: ['Width', 'Drop'] },
   NL: { currency: 'EUR', unit: 'mm',   labels: ['Breedte', 'Hoogte'] },
+  DE: { currency: 'EUR', unit: 'cm',   labels: ['Breite', 'Höhe'] },
   US: { currency: 'USD', unit: 'inch', labels: ['Width', 'Height'] },
 };
 
-// Seri bazlı fiyat ve ölçü sınırları (mm). TEST değerleri.
-// base / m2 / mount: { GBP, EUR, USD } — birim: para birimi.
+// Mağazadaki 4 ana ürün: fiyat ve ölçü sınırları (mm). TEST değerleri.
+// base / m2: { GBP, EUR, USD } — birim: para birimi.
+// mounts: ürünün desteklediği montaj tipleri ve her biri için montaj farkı
+//         { GBP, EUR, USD }. Listede olmayan montaj tipi bu ürün için seçilemez.
+// title: Shopify'daki ürün başlığı (eşleştirme için).
+const Z = { GBP: 0, EUR: 0, USD: 0 };
 export const SERIES = {
-  'mercury': {
-    name: 'Mercury',
-    minW: 300, maxW: 2000, minH: 300, maxH: 2800,
-    base:  { GBP: 40, EUR: 45, USD: 50 },
-    m2:    { GBP: 60, EUR: 65, USD: 70 },
-    mount: { GBP: 10, EUR: 12, USD: 12 },
-  },
-  'neptune-blackout': {
-    name: 'Neptune Blackout',
+  'day-night-pleated-blind': {
+    name: 'Day & Night Pleated Blind',
+    title: 'Day & Night Pleated Blind - Blackout + Sheer',
     minW: 300, maxW: 2000, minH: 300, maxH: 2800,
     base:  { GBP: 45, EUR: 50, USD: 55 },
     m2:    { GBP: 70, EUR: 75, USD: 80 },
-    mount: { GBP: 10, EUR: 12, USD: 12 },
+    mounts: { tavan: Z, duvar: Z, yapis: { GBP: -5, EUR: -6, USD: -6 } },
   },
-  'honeycomb-blackout': {
-    name: 'Honeycomb Blackout',
+  'honeycomb-blackout-shade': {
+    name: 'No-Drill Honeycomb Blackout Shade',
+    title: 'Custom No-Drill Honeycomb Blackout Shade',
     minW: 300, maxW: 1800, minH: 300, maxH: 2600,
     base:  { GBP: 50, EUR: 55, USD: 60 },
     m2:    { GBP: 80, EUR: 85, USD: 90 },
-    mount: { GBP: 12, EUR: 14, USD: 14 },
+    mounts: { yapis: Z },  // delmesiz ürün
+  },
+  'pleated-fly-screen-door': {
+    name: 'Pleated Fly Screen Door',
+    title: 'Pleated Fly Screen Door - Made to Measure',
+    minW: 500, maxW: 1600, minH: 1800, maxH: 2600,
+    base:  { GBP: 60, EUR: 70, USD: 75 },
+    m2:    { GBP: 40, EUR: 45, USD: 50 },
+    mounts: { duvar: { GBP: 10, EUR: 12, USD: 12 } },
+  },
+  'honeycomb-accordion-door': {
+    name: 'Honeycomb Accordion Door',
+    title: 'Honeycomb Accordion Door - Thermal Insulation',
+    minW: 600, maxW: 2400, minH: 1800, maxH: 2800,
+    base:  { GBP: 90, EUR: 100, USD: 110 },
+    m2:    { GBP: 60, EUR: 65, USD: 70 },
+    mounts: { duvar: { GBP: 15, EUR: 18, USD: 18 } },
   },
 };
 
-// Montaj seçenekleri. "diff" fiyata eklenen farkı belirtir; değerler para birimine göre.
+// Montaj tiplerinin görünen adları. Fiyat farkı ürün bazında (SERIES[*].mounts).
 export const MOUNTS = {
-  tavan:  { name: 'Tavan montajı', diff: { GBP: 0,  EUR: 0,  USD: 0  } },
-  duvar:  { name: 'Duvar montajı', diff: { GBP: 0,  EUR: 0,  USD: 0  } },
-  yapis:  { name: 'Yapıştırmalı',  diff: { GBP: -5, EUR: -6, USD: -6 } },
+  tavan: { name: 'Tavan montajı' },
+  duvar: { name: 'Duvar montajı' },
+  yapis: { name: 'Yapıştırmalı' },
 };
 
 const FRACTION_EIGHTHS = {
@@ -151,6 +167,7 @@ export function unitPrice({ series, currency, mount, wMm, hMm }) {
   if (!s) throw new Error('unknown_series');
   if (!CURRENCIES.includes(currency)) throw new Error('unknown_currency');
   if (!MOUNTS[mount]) throw new Error('unknown_mount');
+  if (!s.mounts[mount]) throw new Error('unsupported_mount');
 
   const v = validateDimensions(series, wMm, hMm);
   if (!v.ok) throw new Error(v.errors.join(','));
@@ -159,7 +176,7 @@ export function unitPrice({ series, currency, mount, wMm, hMm }) {
   const price =
     s.base[currency] +
     areaM2 * s.m2[currency] +
-    MOUNTS[mount].diff[currency];
+    s.mounts[mount][currency];
 
   return {
     unit: round2(price),

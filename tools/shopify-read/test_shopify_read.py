@@ -102,7 +102,9 @@ class ReportTests(unittest.TestCase):
     def test_report_contains_shop_products_prices_and_variants(self):
         data = {
             "shop": {"name": "Fullplise Comfort", "myshopifyDomain": sr.SHOP, "currencyCode": "GBP",
-                     "plan": {"displayName": "Basic"}},
+                     "plan": {"displayName": "Basic"},
+                     "enabledPresentmentCurrencies": ["USD", "GBP"],
+                     "billingAddress": {"countryCodeV2": "TR"}},
             "productsCount": {"count": 1},
             "products": {"nodes": [{"title": "Mercury", "status": "ACTIVE", "variants": {"nodes": [
                 {"title": "45 x 100", "sku": "M-45", "price": "99.00",
@@ -115,6 +117,8 @@ class ReportTests(unittest.TestCase):
         self.assertIn("fiyat=99.00", out)
         self.assertIn("Size=45x100", out)
         self.assertIn("United Kingdom", out)
+        self.assertIn("USD, GBP", out)
+        self.assertIn("Fatura ülkesi: TR", out)
 
 
 if __name__ == "__main__":
