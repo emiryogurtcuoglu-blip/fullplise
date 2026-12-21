@@ -1,6 +1,6 @@
 # Plise Perdenin Kullanım Ömrü Ne Kadardır? (taslak)
 
-Durum: **Emirhan'ın onayını bekliyor.** "Yayınla" denmeden panele yüklenmeyecek.
+Durum: **Taslak onaylandı (21.12.2026), panele yüklenmeyi bekliyor.** Panelde önce taslak olarak kaydedilecek, "Yayınla" onayıyla yayına alınacak.
 
 ## Panel alanları
 
@@ -44,9 +44,21 @@ Yayından sonra tüm linkler canlı sayfada kontrol edilecek.
 
 Not: Bu bulut oturumu Canva'dan tam boy dosya indiremedi. WebP'ye çevirme (≤200 KB) ve isimlendirme yükleme adımında yapılacak. Elinde gerçek montaj fotoğrafı varsa yazı içi görselin yerine o kullanılmalı.
 
-## Emirhan'a sorular (onaydan önce)
+## Onayda kesinleşenler
 
-1. **"Bazen kapalı durması gerekir"**: Yazıda bunu "yukarı toplanmış" diye yorumladım. Pencereyi kapatan (aşağı indirilmiş) hâlini kastettiysen düzeltirim.
-2. **Yıl sayısı**: Dikte ettiğin metinde süre yok, yazıda da sayı vermedim. Kategori sayfasında "5-10 yıl" yazdığı görünüyor. Yazıya ve SSS'ye bir aralık ekleyelim mi?
-3. **Kuş gözü**: İpin kumaşta geçtiği delikler olarak anlattım, doğru mu?
-4. Panelde blog bölümünün yolu (ör. İçerik > Blog > Yeni yazı)?
+Emirhan taslağı olduğu gibi onayladı. Bu yüzden:
+- "Kapalı durması" ifadesi **yukarı toplanmış** hâl olarak kaldı.
+- Yazıda yıl sayısı verilmedi.
+- Kuş gözü, ipin kumaşta geçtiği delikler olarak anlatıldı.
+
+## Panele yükleme adımları
+
+1. Görselleri Canva linklerinden indir (yukarıdaki tablo). Mümkünse WebP'ye çevir (en fazla 200 KB), tabloda yazan dosya adlarını ver.
+2. Panelde Blog > Yeni yazı ekranını aç.
+3. Başlık, slug, meta başlık ve meta açıklamayı yukarıdaki tablodan gir.
+4. Editörü HTML/kaynak kod moduna al ve `yazi.html` içeriğini yapıştır (en baştaki `<!-- ... -->` satırı hariç).
+5. Yazı içi görseli `plise-perde-kullanim-omru-2.webp` adıyla yükle. Editör görsel yolunu değiştirirse `<img src="...">` kısmını panelin verdiği adresle güncelle. Alt metni tablodan gir.
+6. Kapak görselini yükle ve alt metnini gir.
+7. Panel `<script>` kabul ediyorsa `faq-schema-panel.html` içeriğini yazının sonuna ekle.
+8. **Taslak olarak kaydet.** Önizlemeye masaüstünde ve mobilde bak, sonra "Yayınla" onayıyla yayına al.
+9. Yayından sonra canlı sayfada linkleri ve görselleri kontrol et. Search Console'da URL denetimi yapıp dizine eklenme isteği gönder.
