@@ -1,0 +1,37 @@
+{
+ "updated": "__NOW__",
+ "rating": 4.8,
+ "count": 95,
+ "reviews": [
+  {
+   "name": "Canan B.",
+   "rating": 5,
+   "date": null,
+   "text": "Harika işçilik ve hızlı kargo teşekkür ederim"
+  },
+  {
+   "name": "F.Y.",
+   "rating": 5,
+   "date": null,
+   "text": "Defalarca sipariş verdiğim, özenle ve hızlı hazırlanan ürünler. Herkese tavsiye ederim."
+  },
+  {
+   "name": "Koray B.",
+   "rating": 5,
+   "date": null,
+   "text": "Temiz ve sağlam işçilik, hızlı teslimat ve sorunsuz teslimat."
+  },
+  {
+   "name": "Örnek kart",
+   "rating": 0,
+   "date": null,
+   "text": "Bu bir yer tutucudur, müşteri yorumu değildir. Google bağlantısı kurulduğunda burada gerçek bir yorum, müşteri adı ve tarihiyle görünecek. Bu metin, uzun yorumların nasıl kısaltıldığını ve “Devamını oku” düğmesinin nasıl çalıştığını göstermek için uzatıldı. Kumaş ve montaj filtreleri de bu kartla denenebilir."
+  },
+  {
+   "name": "Örnek kart",
+   "rating": 0,
+   "date": null,
+   "text": "Bu bir yer tutucudur, müşteri yorumu değildir. Google bağlantısı kurulduğunda burada gerçek bir yorum, müşteri adı ve tarihiyle görünecek."
+  }
+ ]
+}
