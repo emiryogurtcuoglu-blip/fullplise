@@ -1,16 +1,28 @@
 <!-- Fullplise Google Yorumları v1 | bağımsız modül, harici kütüphane yok -->
 <style>.fp-yorum{display:block;max-width:1240px;min-height:518px;margin:0 auto;padding:0 15px;box-sizing:border-box}@media(min-width:768px){.fp-yorum{min-height:462px}}</style>
-<div class="fp-yorum" data-feed="__FEED__" data-place="__PLACE__" data-cid="6533064867964480995"><noscript><a href="https://www.google.com/maps?cid=6533064867964480995">Google yorumları</a></noscript></div>
+<div class="fp-yorum"><noscript><a href="https://www.google.com/maps?cid=6533064867964480995">Google yorumları</a></noscript></div>
 <script>
 (function(){
+/* ===== AYDA BİR GÜNCELLENEN BÖLÜM: BAŞLANGIÇ =====
+   Yeni yorumu listenin EN ÜSTÜNE ekleyin. Sıra: ad, tarih (yıl-ay), yıldız, yorum.
+   Yorum metni ` işaretleri arasında durur, metnin içinde ` kullanmayın. */
+var PUAN=4.8, SAYI=95;
+var TUM_YORUMLAR='https://www.google.com/maps?cid=6533064867964480995';
+var YORUM_BIRAK=''; // Google İşletme Profili > "Yorum iste" bağlantısı. Boşsa düğme görünmez.
+var YORUMLAR=[
+['Canan B.','',5,`Harika işçilik ve hızlı kargo teşekkür ederim`],
+['F. Y.','',5,`Defalarca sipariş verdiğim, özenle ve hızlı hazırlanan ürünler. Herkese tavsiye ederim.`],
+['Koray B.','',5,`Temiz ve sağlam işçilik, hızlı teslimat ve sorunsuz teslimat.`],
+];
+/* ===== GÜNCELLENEN BÖLÜM: BİTİŞ (aşağısını değiştirmeyin) ===== */
 var host=document.querySelector('.fp-yorum');
 if(!host||host.shadowRoot||!host.attachShadow)return;
 
 var L={
-tr:['Müşterilerimiz ne diyor?','Google değerlendirmesi','Tümü','Kumaş','Montaj','Kalite','Kargo','Devamını oku','Daha az göster','Tüm yorumları gör','Yorum bırak','Önceki yorumlar','Sonraki yorumlar','5 üzerinden','Yorumlar şu anda yüklenemedi. Tamamını Google’da okuyabilirsiniz.','Google yorumu','değerlendirme'],
-en:['What our customers say','Google reviews','All','Fabric','Installation','Quality','Shipping','Read more','Show less','See all reviews','Write a review','Previous reviews','Next reviews','out of 5','Reviews could not be loaded right now. You can read them all on Google.','Google review','reviews'],
-de:['Das sagen unsere Kunden','Google-Rezensionen','Alle','Stoff','Montage','Qualität','Versand','Weiterlesen','Weniger anzeigen','Alle Rezensionen','Rezension schreiben','Vorherige Rezensionen','Nächste Rezensionen','von 5','Die Rezensionen konnten gerade nicht geladen werden. Sie finden alle auf Google.','Google-Rezension','Rezensionen'],
-nl:['Wat onze klanten zeggen','Google-reviews','Alle','Stof','Montage','Kwaliteit','Verzending','Lees meer','Minder tonen','Alle reviews','Review schrijven','Vorige reviews','Volgende reviews','van 5','De reviews konden nu niet worden geladen. Je kunt ze allemaal op Google lezen.','Google-review','reviews']};
+tr:['Müşterilerimiz ne diyor?','Google değerlendirmesi','Tümü','Kumaş','Montaj','Kalite','Kargo','Devamını oku','Daha az göster','Tüm yorumları gör','Yorum bırak','Önceki yorumlar','Sonraki yorumlar','5 üzerinden','','Google yorumu','değerlendirme'],
+en:['What our customers say','Google reviews','All','Fabric','Installation','Quality','Shipping','Read more','Show less','See all reviews','Write a review','Previous reviews','Next reviews','out of 5','','Google review','reviews'],
+de:['Das sagen unsere Kunden','Google-Rezensionen','Alle','Stoff','Montage','Qualität','Versand','Weiterlesen','Weniger anzeigen','Alle Rezensionen','Rezension schreiben','Vorherige Rezensionen','Nächste Rezensionen','von 5','','Google-Rezension','Rezensionen'],
+nl:['Wat onze klanten zeggen','Google-reviews','Alle','Stof','Montage','Kwaliteit','Verzending','Lees meer','Minder tonen','Alle reviews','Review schrijven','Vorige reviews','Volgende reviews','van 5','','Google-review','reviews']};
 var lang=(document.documentElement.lang||'tr').slice(0,2);
 if(!L[lang])lang='en';
 var T=L[lang];
@@ -38,7 +50,6 @@ button,.b{font:inherit;font-size:15px;color:inherit;cursor:pointer;background:no
 .g{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}
 .b{flex:1 1 0;display:grid;place-items:center;height:46px;padding:0 10px;border-radius:23px;border:1px solid #452563;font-weight:600;text-decoration:none;white-space:nowrap}.p{background:#452563;color:#fff}
 .v{display:none;gap:8px;margin-left:auto}.v button{width:46px;height:46px;border-radius:50%;border:1px solid #d9d0e2;font-size:20px}.v button:disabled{opacity:.35;cursor:default}
-.e{padding:24px;align-self:center}
 :focus-visible{outline:3px solid #a87fd0;outline-offset:2px}
 @media(max-width:374px){h2{font-size:21px}.b{font-size:13px;padding:0 6px}}
 @media(min-width:768px){h2{font-size:32px}.f,.l{margin-inline:0;padding-inline:0}.l{gap:16px;scroll-padding:0}.q{display:none}.g{margin-top:18px}.c{flex-basis:calc((100% - 32px)/3);padding:24px}.b{flex:0 0 auto;padding:0 24px}.v{display:flex}}
@@ -51,22 +62,22 @@ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return'&#'+c.cha
 function num(n,o){return Number(n).toLocaleString(lang,o)}
 function stars(r){return'<span class="st" role="img" aria-label="'+num(r)+' '+T[13]+'" style="--p:'+r*20+'%"></span>'}
 
-function draw(d){
-var root=host.attachShadow({mode:'open'}),cid='https://www.google.com/maps?cid='+host.dataset.cid,place=host.dataset.place;
-var rv=d?d.reviews:[];
+function draw(){
+var d={rating:PUAN,count:SAYI,reviews:YORUMLAR.map(function(y){return{name:y[0],date:y[1],rating:y[2],text:y[3]}})};
+var root=host.attachShadow({mode:'open'}),cid=TUM_YORUMLAR;
+var rv=d.reviews;
 rv.forEach(function(r){var s=r.text.toLocaleLowerCase('tr');r.k=K.map(function(x){return!x||x.test(s)})});
 root.innerHTML='<style>'+CSS+'</style><section aria-label="'+T[1]+'"><div class="h"><h2>'+T[0]+'</h2>'+
-(d?'<div class="s">'+G+'<b>'+num(d.rating,{minimumFractionDigits:1})+'</b>'+stars(d.rating)+'<span>'+num(d.count)+' '+T[16]+'</span></div>':'')+'</div>'+
-(d?'<div class="f">'+K.map(function(_,i){var n=rv.filter(function(r){return r.k[i]}).length;return n?'<button aria-pressed="'+!i+'" data-i="'+i+'">'+T[2+i]+(i?' ('+n+')':'')+'</button>':''}).join('')+'</div><ul class="l" tabindex="0" aria-label="'+T[1]+'"></ul><div class="q"></div>':'<p class="e">'+T[14]+'</p>')+
+'<div class="s">'+G+'<b>'+num(d.rating,{minimumFractionDigits:1})+'</b>'+stars(d.rating)+'<span>'+num(d.count)+' '+T[16]+'</span></div></div>'+
+'<div class="f">'+K.map(function(_,i){var n=rv.filter(function(r){return r.k[i]}).length;return n?'<button aria-pressed="'+!i+'" data-i="'+i+'">'+T[2+i]+(i?' ('+n+')':'')+'</button>':''}).join('')+'</div><ul class="l" tabindex="0" aria-label="'+T[1]+'"></ul><div class="q"></div>'+
 '<div class="g"><a class="b p" target="_blank" rel="noopener nofollow" href="'+cid+'">'+T[9]+'</a>'+
-(/^[\w-]{20,}$/.test(place)?'<a class="b" target="_blank" rel="noopener nofollow" href="https://search.google.com/local/writereview?placeid='+place+'">'+T[10]+'</a>':'')+
-(d?'<div class="v"><button data-v="-1" aria-label="'+T[11]+'">←</button><button data-v="1" aria-label="'+T[12]+'">→</button></div>':'')+'</div></section>';
+(/^https:/.test(YORUM_BIRAK)?'<a class="b" target="_blank" rel="noopener nofollow" href="'+YORUM_BIRAK+'">'+T[10]+'</a>':'')+
+'<div class="v"><button data-v="-1" aria-label="'+T[11]+'">←</button><button data-v="1" aria-label="'+T[12]+'">→</button></div></div></section>';
 root.host.style.setProperty('--m',M);
-if(!d)return;
 var list=root.querySelector('.l'),dots=root.querySelector('.q'),nav=root.querySelectorAll('[data-v]'),tick;
 function ends(){tick=0;var m=list.scrollWidth-list.clientWidth,n=dots.children.length,c=m>0?Math.round(list.scrollLeft/m*(n-1)):0;[].forEach.call(dots.children,function(x,i){x.setAttribute('aria-current',i===c)});nav[0].disabled=list.scrollLeft<8;nav[1].disabled=list.scrollLeft+list.clientWidth>list.scrollWidth-8}
 function fill(i){
-list.innerHTML=rv.filter(function(r){return r.k[i]}).slice(0,8).map(function(r){return'<li class="c"><div class="w"><span class="a" aria-hidden="true">'+esc(Array.from(r.name)[0]||'').toLocaleUpperCase('tr')+'</span><div><p class="n">'+esc(r.name)+'</p><p class="d">'+(r.date?new Date(r.date).toLocaleDateString(lang,{day:'numeric',month:'long',year:'numeric'}):T[15])+'</p></div>'+G+'</div>'+stars(r.rating)+'<p class="t">'+esc(r.text)+'</p></li>'}).join('');
+list.innerHTML=rv.filter(function(r){return r.k[i]}).slice(0,8).map(function(r){return'<li class="c"><div class="w"><span class="a" aria-hidden="true">'+esc(Array.from(r.name)[0]||'').toLocaleUpperCase('tr')+'</span><div><p class="n">'+esc(r.name)+'</p><p class="d">'+(r.date?new Date(r.date+'-15').toLocaleDateString(lang,{month:'long',year:'numeric'}):T[15])+'</p></div>'+G+'</div>'+stars(r.rating)+'<p class="t">'+esc(r.text)+'</p></li>'}).join('');
 list.scrollLeft=0;
 dots.innerHTML=[].map.call(list.children,function(_,x){return'<button data-d="'+x+'" aria-label="'+(x+1)+'. '+T[15]+'"></button>'}).join('');
 var t=[].filter.call(list.querySelectorAll('.t'),function(x){return x.scrollHeight>x.clientHeight+2});
@@ -82,14 +93,8 @@ else if(b.dataset.i){root.querySelectorAll('.f button').forEach(function(x){x.se
 else{var o=b.parentNode.classList.toggle('o');b.setAttribute('aria-expanded',o);b.textContent=T[o?8:7]}
 })}
 
-function load(){
-fetch(host.dataset.feed,{credentials:'omit'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-// Google politikası: 30 günden eski önbellek gösterilmez
-if(!d.reviews.length||!(Date.now()-new Date(d.updated)<2592e6))throw 0;
-return d}).catch(function(){}).then(draw)}
-
-if(!window.IntersectionObserver)return load();
-var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){io.disconnect();load()}},{rootMargin:'500px'});
+if(!window.IntersectionObserver)return draw();
+var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){io.disconnect();draw()}},{rootMargin:'500px'});
 io.observe(host);
 })();
 </script>

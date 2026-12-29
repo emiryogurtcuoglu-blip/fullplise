@@ -1,8 +1,8 @@
 // Canlı sayfada A/B: Elfsight (olduğu gibi) ↔ yeni modül (yalnızca bu tarayıcıda değiştirilir, siteye yazmaz)
-// Çalıştır: node test/olcum.js [url] [yorumlar.json]   Gerekli: playwright + sitenin tüm sunucularına erişim
+// Çalıştır: node test/olcum.js [url]   Gerekli: playwright + sitenin tüm sunucularına erişim
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
-const url=process.argv[2]||'https://www.fullplise.com/tr',feed=fs.readFileSync(process.argv[3]||path.join(__dirname,'../onizleme/yorumlar.json'),'utf8');
-const mod=fs.readFileSync(path.join(__dirname,'../modul.html'),'utf8').replace('__FEED__','/__fpy.json');
+const url=process.argv[2]||'https://www.fullplise.com/tr';
+const mod=fs.readFileSync(path.join(__dirname,'../modul.html'),'utf8');
 const N=+process.env.N||3,ANALITIK=/googletagmanager|google-analytics|doubleclick|facebook|clarity/; // ziyaret istatistiklerini kirletmemek için iki tarafta da kapalı
 async function once(b,v,mob){const c=await b.newContext({viewport:mob?{width:390,height:844}:{width:1440,height:900},isMobile:mob,hasTouch:mob,serviceWorkers:'block'}),p=await c.newPage(),s=await c.newCDPSession(p);
  await s.send('Network.enable');await s.send('Emulation.setCPUThrottlingRate',{rate:mob?4:1});
@@ -12,7 +12,6 @@ async function once(b,v,mob){const c=await b.newContext({viewport:mob?{width:390
  s.on('Network.loadingFinished',e=>{n++;bytes+=e.encodedDataLength;const q=reqs[e.requestId];if(q?.type=='Script')js+=e.encodedDataLength;if(/elfsight/.test(q?.response.url))elf++});
  p.on('requestfailed',r=>{const h=new URL(r.url()).host;if(!ANALITIK.test(h))fail.add(h)});
  await p.route(ANALITIK,r=>r.abort());
- await p.route('**/__fpy.json',r=>r.fulfill({contentType:'application/json',body:feed}));
  if(v=='yeni')await p.route(url,async r=>{const q=await r.fetch(),t=await q.text(),y=t.replace(/<div class="elfsight-app-[\s\S]*?<\/script>/,()=>mod);if(y===t)throw Error('Elfsight bloğu bulunamadı');await r.fulfill({response:q,body:y})});
  await p.addInitScript(()=>{window.__m={lcp:0,cls:0,tbt:0};const o=(t,f)=>new PerformanceObserver(l=>l.getEntries().forEach(f)).observe({type:t,buffered:true});o('largest-contentful-paint',e=>__m.lcp=e.startTime);o('layout-shift',e=>{if(!e.hadRecentInput)__m.cls+=e.value});o('longtask',e=>__m.tbt+=Math.max(0,e.duration-50))});
  await p.goto(url,{waitUntil:'load',timeout:90000});await p.waitForTimeout(3000);
