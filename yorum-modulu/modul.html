@@ -10,7 +10,13 @@ var PUAN=4.8, SAYI=95;
 var TUM_YORUMLAR='https://www.google.com/maps?cid=6533064867964480995';
 var YORUM_BIRAK=''; // Google İşletme Profili > "Yorum iste" bağlantısı. Boşsa düğme görünmez.
 var YORUMLAR=[
-['Canan B.','',5,`Harika işçilik ve hızlı kargo teşekkür ederim`],
+['Erdem Y.','2026-12',5,`Şahane bir hizmet, yapışkanlı ürün montajı çok kolay herkes kolaylıkla yapabilir, fiyatlar çok uygun, çok hızlı beğendiğiniz modellerden numune gönderimide yapıyorlar. Çok teşekkürler.`],
+['Ibrahim D.','2026-12',5,`Yani ben gerçekten böyle bir esnaflık görmedim ürünü yanlış Spariş girmeme rağmen hiç koşulsuz geri istediler ve benim hatam olmasına rağmen düzeltip geri gönderdiler ve tek kuruş talep etmediler Allah yolunuzu açık etsin`],
+['Şafak B.','2026-12',5,`Ürün gayet güzel siparişim hızlı kargolandı eksiksiz geldi ilgi ve alakalarından dolayı teşekkür ediyorum gönül rahatlığı ile sipariş verebilirsiniz`],
+['Kadir D.','2026-12',5,`Ofisimizin plise perdelerini yaptirdik, memnum kaldik.`],
+['Asım','2026-12',5,`Ürünler gayet kaliteli,hızlı teslimat.Memnun kaldım.Teşekkürler...`],
+['İbrahim Y.','2026-08',5,`Evimin tamamına almış olduğum pilise perde sistemi hem çok kaliteli hem hızlı bir şekilde gönderim yaptı…`],
+['Canan B.','2026-08',5,`Harika işçilik ve hızlı kargo teşekkür ederim`],
 ['F. Y.','',5,`Defalarca sipariş verdiğim, özenle ve hızlı hazırlanan ürünler. Herkese tavsiye ederim.`],
 ['Koray B.','',5,`Temiz ve sağlam işçilik, hızlı teslimat ve sorunsuz teslimat.`],
 ];
@@ -28,7 +34,7 @@ if(!L[lang])lang='en';
 var T=L[lang];
 
 // Konu filtreleri: yorum metnindeki kelimelere göre eşleşir
-var K=[0,/kumaş|renk|desen|fabric|colou?r|stoff|farbe|\bstof\b|kleur/,/montaj|monte|kurulum|tak(tı|ma|ıl)|install|\bfit|mount|montage|montier/,/kalite|sağlam|işçilik|qualit|kwalit|sturdy|robust/,/kargo|teslim|paket|gönder|shipping|deliver|packag|liefer|versand|lever|verzend/];
+var K=[0,/kumaş|renk|desen|fabric|colou?r|stoff|farbe|\bstof\b|kleur/,/montaj|monte|kurulum|tak(tı|ma|ıl)|install|\bfit|mount|montage|montier/,/kalite|sağlam|işçilik|qualit|kwalit|sturdy|robust/,/kargo|teslim|paket|gönderim|shipping|deliver|packag|liefer|versand|lever|verzend/];
 
 var CSS=`:host{color:#452563;font-family:inherit;line-height:1.5}*{box-sizing:border-box;margin:0}
 .h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:16px}
@@ -80,10 +86,13 @@ function fill(i){
 list.innerHTML=rv.filter(function(r){return r.k[i]}).slice(0,8).map(function(r){return'<li class="c"><div class="w"><span class="a" aria-hidden="true">'+esc(Array.from(r.name)[0]||'').toLocaleUpperCase('tr')+'</span><div><p class="n">'+esc(r.name)+'</p><p class="d">'+(r.date?new Date(r.date+'-15').toLocaleDateString(lang,{month:'long',year:'numeric'}):T[15])+'</p></div>'+G+'</div>'+stars(r.rating)+'<p class="t">'+esc(r.text)+'</p></li>'}).join('');
 list.scrollLeft=0;
 dots.innerHTML=[].map.call(list.children,function(_,x){return'<button data-d="'+x+'" aria-label="'+(x+1)+'. '+T[15]+'"></button>'}).join('');
+more();ends()}
+function more(){
+list.querySelectorAll('.r').forEach(function(x){x.remove()});
 var t=[].filter.call(list.querySelectorAll('.t'),function(x){return x.scrollHeight>x.clientHeight+2});
-t.forEach(function(x){x.insertAdjacentHTML('afterend','<button class="r" aria-expanded="false">'+T[7]+'</button>')});
-ends()}
+t.forEach(function(x){x.insertAdjacentHTML('afterend','<button class="r" aria-expanded="false">'+T[7]+'</button>')})}
 fill(0);
+if(document.fonts)document.fonts.ready.then(function(){if(!root.querySelector('.o'))more()});
 list.addEventListener('scroll',function(){tick=tick||requestAnimationFrame(ends)},{passive:true});
 root.addEventListener('click',function(e){
 var b=e.target.closest('button');if(!b)return;

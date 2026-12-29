@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fullplise yorum tasarımları</title>
+<meta name="claude:search" content="Fullplise Google yorum modülünün son önizlemesi: gerçek müşteri yorumlarıyla mobil ve masaüstü görünümü. Kartlar kaydırılır, filtreler ve devamını oku düğmesi çalışır. Mor ve beyaz renkler.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;700&display=swap">
+<style>:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#e9e2f0;color:#2d1a42;font:16px/1.5 Jost,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:28px 12px}h1{font-size:32px;line-height:1.1;margin:0 0 8px}h2{font-size:20px;margin:28px 0 8px}p{margin:0;max-width:65ch}
+iframe{display:block;border:0;background:#fff}#m{width:100%;max-width:390px;height:566px;border-radius:20px}#k{height:510px;width:1240px;transform-origin:0 0}#w{overflow:hidden;border-radius:10px}</style></head><body><main>
+<h1>Yorum modülü, gerçek yorumlarla</h1><p>Yayına girecek kodun kendisi. Kartları kaydırın, filtrelere ve “Devamını oku”ya basın.</p>
+<h2>Mobil</h2><iframe id="m" src="modul-sayfa.html" title="Mobil görünüm"></iframe>
+<h2>Masaüstü</h2><div id="w"><iframe id="k" src="modul-sayfa.html" title="Masaüstü görünüm"></iframe></div>
+</main><script>{const w=document.getElementById('w'),k=document.getElementById('k'),f=()=>{const z=Math.min(1,w.clientWidth/1240);k.style.transform=`scale(${z})`;w.style.height=510*z+'px'};f();addEventListener('resize',f)}</script></body></html>
